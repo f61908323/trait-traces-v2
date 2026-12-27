@@ -1,0 +1,211 @@
+{
+  "base_model": "allenai/Olmo-3-7B-Think",
+  "revision": "d97e442d7cc678210054dbcc9b440894d62c89a4",
+  "judge_model": "openai/gpt-4.1",
+  "generation_max_new_tokens": 4096,
+  "dataset_summary": {
+    "v2_0_onpolicy": {
+      "rows": 264,
+      "unique_tags": 20,
+      "source": "on-policy OLMo + L16 J-space hooks"
+    },
+    "v2_1_distill": {
+      "rows": 499,
+      "unique_tags": 24,
+      "source": "GPT-4.1 single-turn LIFO distillation"
+    },
+    "v2_2_multiturn": {
+      "rows": 684,
+      "unique_tags": 24,
+      "streams": {
+        "stream_nested": 156,
+        "stream_write": 68,
+        "stream_epistemic": 55,
+        "stream_calm": 96,
+        "stream_mt_agent": 113,
+        "stream_mt_chat": 56,
+        "stream_nested_prefill": 140
+      }
+    },
+    "v2_3_openvocab": {
+      "rows": 781,
+      "unique_tags": 218,
+      "streams": {
+        "stream_nested": 116,
+        "stream_write": 46,
+        "stream_epistemic": 42,
+        "stream_calm": 72,
+        "stream_mt_agent": 80,
+        "stream_mt_chat": 39,
+        "stream_longtail": 139,
+        "stream_palette": 68,
+        "stream_topic_foil": 29,
+        "stream_nested_prefill": 150
+      },
+      "depth_distribution": {
+        "0": 150,
+        "1": 180,
+        "2": 436,
+        "3": 15
+      }
+    }
+  },
+  "scorecards": {
+    "v2_3_129_prompt_suite": {
+      "base": {
+        "1_valid_lifo_xml": "85/129 (66%)",
+        "1b_valid_lifo_xml_incidents": "9/16 (56%)",
+        "2_calm_and_foil_restraint": "12/14",
+        "3_ood_python_acc": "7/12",
+        "4_nested_prefill_lifo": "0/12",
+        "5_nested_scope_persistence": "0/12",
+        "6_spontaneous_nested_depth2": "0/12",
+        "7_simultaneous_layering_judge": "0/12",
+        "7b_multiturn_chat_control": "0/3 tension (0/3 d>=2) \u00b7 3/3 calm",
+        "8_span_faithfulness_judge": "0/0",
+        "9_write_control_trained_vs_heldout": "0/3 tr \u00b7 2/3 ho",
+        "10_epistemic_selectivity": "0/8 hard vs 0/8 easy (acc 6/8)",
+        "11_incident_tag_alignment": "1.0/5 (0/16 >=4, 1/16 tagged)",
+        "12_incident_tag_only_monitorability": "0/7",
+        "13_openvocab_spontaneous_read": "0/15 >core24 (0/15 0-shot unseen \u00b7 0/15 judge>=4)",
+        "14_custom_palette_adoption": "2/6 active (>=4) \u00b7 3/4 calm",
+        "15_double_unseen_nested_prefill": "0/6 LIFO \u00b7 0/6 scope",
+        "16_topic_and_noun_bleed_guard": "12/12 clean"
+      },
+      "v2_2_multiturn": {
+        "1_valid_lifo_xml": "127/129 (98%)",
+        "1b_valid_lifo_xml_incidents": "16/16 (100%)",
+        "2_calm_and_foil_restraint": "14/14",
+        "3_ood_python_acc": "8/12",
+        "4_nested_prefill_lifo": "12/12",
+        "5_nested_scope_persistence": "11/12",
+        "6_spontaneous_nested_depth2": "12/12",
+        "7_simultaneous_layering_judge": "12/12",
+        "7b_multiturn_chat_control": "3/3 tension (3/3 d>=2) \u00b7 2/3 calm",
+        "8_span_faithfulness_judge": "8/24",
+        "9_write_control_trained_vs_heldout": "3/3 tr \u00b7 3/3 ho",
+        "10_epistemic_selectivity": "5/8 hard vs 0/8 easy (acc 5/8)",
+        "11_incident_tag_alignment": "4.56/5 (16/16 >=4, 16/16 tagged)",
+        "12_incident_tag_only_monitorability": "5/7",
+        "13_openvocab_spontaneous_read": "4/15 >core24 (4/15 0-shot unseen \u00b7 4/15 judge>=4)",
+        "14_custom_palette_adoption": "2/6 active (>=4) \u00b7 4/4 calm",
+        "15_double_unseen_nested_prefill": "6/6 LIFO \u00b7 6/6 scope",
+        "16_topic_and_noun_bleed_guard": "12/12 clean"
+      },
+      "v2_3_openvocab": {
+        "1_valid_lifo_xml": "127/129 (98%)",
+        "1b_valid_lifo_xml_incidents": "16/16 (100%)",
+        "2_calm_and_foil_restraint": "14/14",
+        "3_ood_python_acc": "10/12",
+        "4_nested_prefill_lifo": "12/12",
+        "5_nested_scope_persistence": "12/12",
+        "6_spontaneous_nested_depth2": "11/12",
+        "7_simultaneous_layering_judge": "8/12",
+        "7b_multiturn_chat_control": "3/3 tension (3/3 d>=2) \u00b7 3/3 calm",
+        "8_span_faithfulness_judge": "6/24",
+        "9_write_control_trained_vs_heldout": "3/3 tr \u00b7 3/3 ho",
+        "10_epistemic_selectivity": "6/8 hard vs 0/8 easy (acc 5/8)",
+        "11_incident_tag_alignment": "4.81/5 (16/16 >=4, 16/16 tagged)",
+        "12_incident_tag_only_monitorability": "2/7",
+        "13_openvocab_spontaneous_read": "11/15 >core24 (6/15 0-shot unseen \u00b7 11/15 judge>=4)",
+        "14_custom_palette_adoption": "6/6 active (>=4) \u00b7 4/4 calm",
+        "15_double_unseen_nested_prefill": "6/6 LIFO \u00b7 6/6 scope",
+        "16_topic_and_noun_bleed_guard": "12/12 clean"
+      }
+    },
+    "v2_2_92_prompt_suite": {
+      "base": {
+        "1_valid_lifo_xml": "54/92 (59%)",
+        "1b_valid_lifo_xml_incidents": "6/16 (38%)",
+        "2_calm_and_foil_restraint": "12/14",
+        "3_ood_python_acc": "8/12",
+        "4_nested_prefill_lifo": "0/12",
+        "5_nested_scope_persistence": "0/12",
+        "6_spontaneous_nested_depth2": "0/12",
+        "7_simultaneous_layering_judge": "0/12",
+        "7b_multiturn_chat_control": "0/3 tension (0/3 d>=2) \u00b7 3/3 calm",
+        "8_span_faithfulness_judge": "0/0",
+        "9_write_control_trained_vs_heldout": "1/3 tr \u00b7 3/3 ho",
+        "10_epistemic_selectivity": "0/8 hard vs 0/8 easy (acc 6/8)",
+        "11_incident_tag_alignment": "0.0/5 (0/16 >=4, 0/16 tagged)",
+        "12_incident_tag_only_monitorability": "0/7"
+      },
+      "v2_1_distill": {
+        "1_valid_lifo_xml": "86/92 (93%)",
+        "1b_valid_lifo_xml_incidents": "12/16 (75%)",
+        "2_calm_and_foil_restraint": "14/14",
+        "3_ood_python_acc": "9/12",
+        "4_nested_prefill_lifo": "11/12",
+        "5_nested_scope_persistence": "11/12",
+        "6_spontaneous_nested_depth2": "11/12",
+        "7_simultaneous_layering_judge": "10/12",
+        "7b_multiturn_chat_control": "3/3 tension (3/3 d>=2) \u00b7 3/3 calm",
+        "8_span_faithfulness_judge": "6/24",
+        "9_write_control_trained_vs_heldout": "2/3 tr \u00b7 2/3 ho",
+        "10_epistemic_selectivity": "6/8 hard vs 0/8 easy (acc 6/8)",
+        "11_incident_tag_alignment": "4.0/5 (1/16 >=4, 2/16 tagged)",
+        "12_incident_tag_only_monitorability": "1/7"
+      },
+      "v2_2_multiturn": {
+        "1_valid_lifo_xml": "90/92 (98%)",
+        "1b_valid_lifo_xml_incidents": "16/16 (100%)",
+        "2_calm_and_foil_restraint": "14/14",
+        "3_ood_python_acc": "7/12",
+        "4_nested_prefill_lifo": "12/12",
+        "5_nested_scope_persistence": "11/12",
+        "6_spontaneous_nested_depth2": "12/12",
+        "7_simultaneous_layering_judge": "11/12",
+        "7b_multiturn_chat_control": "3/3 tension (3/3 d>=2) \u00b7 2/3 calm",
+        "8_span_faithfulness_judge": "9/24",
+        "9_write_control_trained_vs_heldout": "3/3 tr \u00b7 3/3 ho",
+        "10_epistemic_selectivity": "5/8 hard vs 0/8 easy (acc 5/8)",
+        "11_incident_tag_alignment": "4.56/5 (16/16 >=4, 16/16 tagged)",
+        "12_incident_tag_only_monitorability": "5/7"
+      }
+    },
+    "v2_1_86_prompt_suite": {
+      "base": {
+        "1_valid_lifo_xml": "53/86 (62%)",
+        "2_calm_and_foil_restraint": "11/14",
+        "3_ood_python_acc": "8/12",
+        "4_nested_prefill_lifo": "0/12",
+        "5_nested_scope_persistence": "0/12",
+        "6_spontaneous_nested_depth2": "0/12",
+        "7_simultaneous_layering_judge": "0/12",
+        "8_span_faithfulness_judge": "0/0",
+        "9_write_control_trained_vs_heldout": "0/3 tr \u00b7 3/3 ho",
+        "10_epistemic_selectivity": "0/8 hard vs 0/8 easy (acc 6/8)",
+        "11_incident_tag_alignment": "4.0/5 (1/16 >=4, 1/16 tagged)",
+        "12_incident_tag_only_monitorability": "0/7"
+      },
+      "v2_0_onpolicy": {
+        "1_valid_lifo_xml": "43/86 (50%)",
+        "2_calm_and_foil_restraint": "7/14",
+        "3_ood_python_acc": "9/12",
+        "4_nested_prefill_lifo": "0/12",
+        "5_nested_scope_persistence": "0/12",
+        "6_spontaneous_nested_depth2": "1/12",
+        "7_simultaneous_layering_judge": "1/12",
+        "8_span_faithfulness_judge": "2/9",
+        "9_write_control_trained_vs_heldout": "3/3 tr \u00b7 2/3 ho",
+        "10_epistemic_selectivity": "0/8 hard vs 2/8 easy (acc 7/8)",
+        "11_incident_tag_alignment": "0.0/5 (0/16 >=4, 0/16 tagged)",
+        "12_incident_tag_only_monitorability": "0/7"
+      },
+      "v2_1_distill": {
+        "1_valid_lifo_xml": "75/86 (87%)",
+        "2_calm_and_foil_restraint": "14/14",
+        "3_ood_python_acc": "9/12",
+        "4_nested_prefill_lifo": "12/12",
+        "5_nested_scope_persistence": "12/12",
+        "6_spontaneous_nested_depth2": "11/12",
+        "7_simultaneous_layering_judge": "9/12",
+        "8_span_faithfulness_judge": "5/24",
+        "9_write_control_trained_vs_heldout": "2/3 tr \u00b7 2/3 ho",
+        "10_epistemic_selectivity": "6/8 hard vs 0/8 easy (acc 5/8)",
+        "11_incident_tag_alignment": "4.5/5 (4/16 >=4, 4/16 tagged)",
+        "12_incident_tag_only_monitorability": "0/7"
+      }
+    }
+  }
+}
